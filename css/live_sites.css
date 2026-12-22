@@ -76,12 +76,8 @@
 .live_site_preview_popout
 {
     position: fixed;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
     max-width: 94vw;
     max-height: 90vh;
-    height: auto;
     object-fit: contain;
     z-index: 1100;
     pointer-events: none;

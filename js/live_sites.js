@@ -66,21 +66,23 @@ PortfolioLiveWebsite.prototype.getCardHTML = function (website)
                 return;
             }
 
-            var $image = $(this).find("img");
+            var image = $(this).find("img")[0];
+            if (!image.naturalWidth) return;
+
+            var source = image.getBoundingClientRect();
+            var ratio = image.naturalWidth / image.naturalHeight;
+            var source_width = Math.min(source.width, source.height * ratio);
+            var source_height = source_width / ratio;
+            var target_width = Math.min(source_width * 2.75, window.innerWidth * .94, window.innerHeight * .90 * ratio, image.naturalWidth);
+            var target_height = target_width / ratio;
+
+            var start = { left: Math.round(source.left + (source.width - source_width) / 2) + "px", top: Math.round(source.top + (source.height - source_height) / 2) + "px", width: Math.round(source_width) + "px", height: Math.round(source_height) + "px" };
+            var end = { left: Math.round((window.innerWidth - target_width) / 2) + "px", top: Math.round((window.innerHeight - target_height) / 2) + "px", width: Math.round(target_width) + "px", height: Math.round(target_height) + "px" };
+
             $(".live_site_preview_popout").remove();
-            var $popout = $("<img>").addClass("live_site_preview_popout").attr({ src: website.preview_image, alt: "", "aria-hidden": "true" }).css("width", $image.width() * 2.75 + "px").appendTo("body");
-
-            var source = $image[0].getBoundingClientRect();
-            var target = $popout[0].getBoundingClientRect();
-            var offset_x = source.left + source.width / 2 - target.left - target.width / 2;
-            var offset_y = source.top + source.height / 2 - target.top - target.height / 2;
-            var scale = source.width / target.width;
+            var $popout = $("<img>").addClass("live_site_preview_popout").attr({ src: image.currentSrc, alt: "", "aria-hidden": "true" }).css(end).appendTo("body");
             var duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 500;
-
-            var animation = $popout[0].animate([
-                { transform: "translate(-50%, -50%) translate(" + offset_x + "px, " + offset_y + "px) scale(" + scale + ")" },
-                { transform: "translate(-50%, -50%) scale(1)" }
-            ], { duration: duration, easing: "ease-in-out", fill: "both" });
+            var animation = $popout[0].animate([start, end], { duration: duration, easing: "ease-in-out", fill: "both" });
 
             popout_animation = animation;
             animation.onfinish = function ()
