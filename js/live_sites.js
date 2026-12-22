@@ -54,16 +54,42 @@ PortfolioLiveWebsite.prototype.getCardHTML = function (website)
     {
         $preview.append($("<img>").attr({ src: website.preview_image, alt: website.name + " website preview", loading: "lazy" }));
 
+        var popout_animation;
+
         $preview.on("mouseenter", function ()
         {
             if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
+            if (popout_animation && popout_animation.effect.target.isConnected)
+            {
+                if (popout_animation.playbackRate < 0) popout_animation.reverse();
+                return;
+            }
+
             var $image = $(this).find("img");
             $(".live_site_preview_popout").remove();
-            $("<img>").addClass("live_site_preview_popout").attr({ src: website.preview_image, alt: "", "aria-hidden": "true" }).css("width", $image.width() * 2.75 + "px").appendTo("body");
+            var $popout = $("<img>").addClass("live_site_preview_popout").attr({ src: website.preview_image, alt: "", "aria-hidden": "true" }).css("width", $image.width() * 2.75 + "px").appendTo("body");
+
+            var source = $image[0].getBoundingClientRect();
+            var target = $popout[0].getBoundingClientRect();
+            var offset_x = source.left + source.width / 2 - target.left - target.width / 2;
+            var offset_y = source.top + source.height / 2 - target.top - target.height / 2;
+            var scale = source.width / target.width;
+            var duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 500;
+
+            var animation = $popout[0].animate([
+                { transform: "translate(-50%, -50%) translate(" + offset_x + "px, " + offset_y + "px) scale(" + scale + ")" },
+                { transform: "translate(-50%, -50%) scale(1)" }
+            ], { duration: duration, easing: "ease-in-out", fill: "both" });
+
+            popout_animation = animation;
+            animation.onfinish = function ()
+            {
+                if (animation.playbackRate < 0) $popout.remove();
+            };
         }).on("mouseleave", function ()
         {
-            $(".live_site_preview_popout").remove();
+            if (popout_animation && popout_animation.effect.target.isConnected && popout_animation.playbackRate > 0) popout_animation.reverse();
         });
     }
     else
