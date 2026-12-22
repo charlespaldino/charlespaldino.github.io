@@ -43,15 +43,7 @@ PortfolioLiveWebsite.prototype.fillHTML = function (target_id, categories)
 PortfolioLiveWebsite.prototype.getCardHTML = function (website)
 {
     var $card = $("<a>").addClass("card live_site_card h-100").attr({ href: website.url, target: "_blank", rel: "noopener noreferrer" });
-    var $picture = $("<picture>");
-
-    if (website.mobile_logo)
-    {
-        $picture.append($("<source>").attr({ media: "(max-width: 767.98px)", srcset: encodeURI(website.mobile_logo) }));
-    }
-
-    $picture.append($("<img>").attr({ src: website.logo, alt: website.name }));
-    $card.append($("<div>").addClass("live_site_logo").append($picture));
+    $card.append($("<div>").addClass("live_site_logo").append($("<img>").attr({ src: website.logo, alt: website.name })));
 
     var $preview = $("<div>").addClass("live_site_preview");
     if (website.preview_image)

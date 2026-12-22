@@ -46,15 +46,6 @@
     height: 100px;
 }
 
-.live_site_logo picture
-{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-}
-
 .live_site_logo img
 {
     max-width: 100%;

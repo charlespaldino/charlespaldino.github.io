@@ -6,7 +6,6 @@
         {
           "name": "Trip's Gambit",
           "logo": "img/trips-gambit-royal-logo.avif",
-          "mobile_logo": "img/TG Clockwork Crest.png",
           "preview_image": "",
           "description": "A full-stack multiplayer strategy game featuring interconnected chessboards, team-based combat and AI player integration. Play 1v1, 2v2 or 3v3 across independent boards with cross-board piece transfers and multiple reinforcement modes.",
           "skills": [
