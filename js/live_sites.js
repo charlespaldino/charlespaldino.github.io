@@ -60,7 +60,7 @@ PortfolioLiveWebsite.prototype.getCardHTML = function (website)
 
             var $image = $(this).find("img");
             $(".live_site_preview_popout").remove();
-            $("<img>").addClass("live_site_preview_popout").attr({ src: website.preview_image, alt: "", "aria-hidden": "true" }).css("width", $image.width() * 2 + "px").appendTo("body");
+            $("<img>").addClass("live_site_preview_popout").attr({ src: website.preview_image, alt: "", "aria-hidden": "true" }).css("width", $image.width() * 2.75 + "px").appendTo("body");
         }).on("mouseleave", function ()
         {
             $(".live_site_preview_popout").remove();
