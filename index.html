@@ -11,12 +11,13 @@
 
 
 
-    <link rel="stylesheet" href="css\main.css">
-    <link rel="stylesheet" href="css\socials.css">
-    <link rel="stylesheet" href="css\mobile.css">
-    <link rel="stylesheet" href="css\resume.css">
-    <link rel="stylesheet" href="css\services.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/socials.css">
+    <link rel="stylesheet" href="css/mobile.css">
+    <link rel="stylesheet" href="css/resume.css">
+    <link rel="stylesheet" href="css/services.css">
     <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/live_sites.css">
 
 
     <!-- Bootstrap Icons -->
@@ -39,6 +40,7 @@
     <script src="js/contact.js"></script>
     <script src="js\services.js"></script>
     <script src="js\portfolio_samples.js"></script>
+    <script src="js/live_sites.js"></script>
     <script src="js\viewswitcher.js"></script>
     <script src="js\main.js"></script>
 
@@ -69,9 +71,14 @@
                         <ul id="nav_ul_codesamples_dropdown" class="dropdown-menu" aria-labelledby="navlink_codesamples_dropdown">
                         </ul>
                     </li>
-                    <!--<li class="nav-item">
-        <a id="navlink_live" class="nav-link" href="#section_portfolio_live">Portfolio</a>
-    </li>-->
+                    <li class="nav-item">
+                        <a id="navlink_live" class="nav-link" href="#section_portfolio_live">Live Websites</a>
+                    </li>
+                    <li class="nav-item dropdown menu_dropdown_arrow">
+                        <a id="navlink_live_dropdown" class="nav-link dropdown-toggle" href="#section_live" role="button" data-bs-toggle="dropdown" aria-expanded="false"></a>
+                        <ul id="nav_ul_live_dropdown" class="dropdown-menu" aria-labelledby="navlink_live_dropdown">
+                        </ul>
+                    </li>
                 </ul>
                 <div id="div_social" class="d-flex">
                     <button type="button" class="btn btn-secondary linkedin_icon socialicon" onclick="window.open('https://linkedin.com/in/cpaldino/', '_blank');">
@@ -114,11 +121,11 @@
                         <div id="view_portfolio_samples_mobile">Code samples</div>
                     </div>
                 </div>
-                <!--<div class="carousel-item">
-        <div class="container-fluid">
-            <div id="view_portfolio_live_mobile">Live</div>
-        </div>
-    </div>-->
+                <div class="carousel-item">
+                    <div class="container-fluid">
+                        <div id="view_portfolio_live_mobile"></div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
