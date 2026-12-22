@@ -53,6 +53,18 @@ PortfolioLiveWebsite.prototype.getCardHTML = function (website)
     if (website.preview_image)
     {
         $preview.append($("<img>").attr({ src: website.preview_image, alt: website.name + " website preview", loading: "lazy" }));
+
+        $preview.on("mouseenter", function ()
+        {
+            if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+
+            var $image = $(this).find("img");
+            $(".live_site_preview_popout").remove();
+            $("<img>").addClass("live_site_preview_popout").attr({ src: website.preview_image, alt: "", "aria-hidden": "true" }).css("width", $image.width() * 2 + "px").appendTo("body");
+        }).on("mouseleave", function ()
+        {
+            $(".live_site_preview_popout").remove();
+        });
     }
     else
     {

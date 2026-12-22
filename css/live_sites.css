@@ -73,35 +73,19 @@
     object-fit: contain;
 }
 
-@media (hover: hover) and (pointer: fine)
+.live_site_preview_popout
 {
-    .live_site_preview img
-    {
-        transition: transform .2s ease;
-    }
-
-    .live_site_card:has(.live_site_preview:hover)
-    {
-        z-index: 2;
-    }
-
-    .live_site_preview:hover img
-    {
-        transform: scale(1.2);
-    }
-
-    .live_sites_category .col:first-child .live_site_preview img
-    {
-        transform-origin: left center;
-    }
-}
-
-@media (prefers-reduced-motion: reduce)
-{
-    .live_site_preview img
-    {
-        transition: none;
-    }
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 94vw;
+    max-height: 90vh;
+    height: auto;
+    object-fit: contain;
+    z-index: 1100;
+    pointer-events: none;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, .6);
 }
 
 .live_site_description
