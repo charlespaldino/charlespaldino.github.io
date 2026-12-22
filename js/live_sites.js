@@ -31,7 +31,11 @@ PortfolioLiveWebsite.prototype.fillHTML = function (target_id, categories)
         for (var website of category.websites)
         {
             $row.append($("<div>").addClass("col").append(this.getCardHTML(website)));
-            var $link = $("<a>").addClass("dropdown-item").attr({ href: website.url, target: "_blank", rel: "noopener noreferrer" }).text(website.name);
+            var $link = $("<a>").addClass("dropdown-item live_site_menu_link").attr({ href: website.url, target: "_blank", rel: "noopener noreferrer" });
+
+            if (website.menu_icon) $link.append($("<img>").addClass("live_site_menu_icon").attr({ src: website.menu_icon, alt: "" }));
+
+            $link.append($("<span>").text(website.name + " - " + category.category));
             $menu.append($("<li>").append($link));
         }
 
