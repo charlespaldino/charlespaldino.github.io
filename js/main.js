@@ -29,6 +29,9 @@ $(document).ready(function () {
     var codesamples = new PortfolioCodeSample();
     codesamples.getHTML("#view_portfolio_samples_mobile");
 
+    var livewebsites = new PortfolioLiveWebsite();
+    livewebsites.getHTML("#view_portfolio_live_mobile");
+
     //Nav Links
     $("#navlink_home").on("click", function () {
         $('#main_carousel').carousel(0);
@@ -51,9 +54,8 @@ $(document).ready(function () {
         $('#main_carousel').carousel(4);
     })
 
-    //$("#navlink_live").on("click", function ()
-    //{
-    //    switchView("section_porfolio_live");
-    //})
+    $("#navlink_live").on("click", function () {
+        $('#main_carousel').carousel(5);
+    })
 
 });
