@@ -19,6 +19,25 @@
           "url": "https://trips.clockworkclockworld.com/"
         }
       ]
+    },
+    {
+      "category": "React",
+      "websites": [
+        {
+          "name": "GameRandoms",
+          "logo": "img/gamerandoms-logo.png",
+          "menu_icon": "img/gamerandoms-logo.png",
+          "description": "A responsive gaming challenge randomizer supporting 25 games. Roll or manually select characters, equipment and challenges, track completed combinations, and import or export progress through local JSON save files.",
+          "skills": [
+            "React 19",
+            "JavaScript",
+            "Vite",
+            "CSS",
+            "Vitest"
+          ],
+          "url": "https://gamerandoms.app/"
+        }
+      ]
     }
   ]
 }
